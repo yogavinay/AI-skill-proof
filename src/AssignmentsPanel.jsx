@@ -4,7 +4,7 @@ import { createAssignment, getAssignments, getScores, toggleAssignment, generate
 import { Plus, Eye, EyeOff, Activity, Trophy, Users, ClipboardList, ChevronDown, ChevronUp, AlertTriangle, CheckCircle, XCircle, Copy, Check, Hash, X, Upload as UploadIcon, FileText } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 
-export default function AdminPanel() {
+export default function AssignmentsPanel() {
   const { user } = useAuth();
   const [assignments, setAssignments] = useState([]);
   const [loading, setLoading] = useState(true);
@@ -158,7 +158,13 @@ export default function AdminPanel() {
       await loadAssignments();
     } catch (err) {
       console.error('Failed to create assignment:', err);
-      alert('Failed to create assignment: ' + (err.message || 'Unknown error. Check console.'));
+      const isRules =
+        err?.code === 'permission-denied' ||
+        (typeof err?.message === 'string' && err.message.includes('insufficient permissions'));
+      const hint = isRules
+        ? '\n\nFirestore security rules are blocking this. Open Firebase Console → your project → Firestore Database → Rules, paste in the contents of firestore.rules from this repo, click Publish. Use the same project as VITE_FIREBASE_PROJECT_ID in .env.'
+        : '';
+      alert('Failed to create assignment: ' + (err.message || 'Unknown error. Check console.') + hint);
     }
     setCreating(false);
   };

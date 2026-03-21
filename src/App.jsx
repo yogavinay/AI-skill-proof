@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef, useCallback, memo } from 'react';
 import { Radar, RadarChart, PolarGrid, PolarAngleAxis, PolarRadiusAxis, ResponsiveContainer, Cell, Pie, PieChart } from 'recharts';
-import { Code, CheckCircle, XCircle, Brain, Download, RotateCcw, ChevronRight, Activity, Terminal, AlertTriangle, Play, Check, Sun, Moon, Upload as UploadIcon, FileText, Shield, Eye, EyeOff, LogOut, Trophy, Settings, Home, KeyRound } from 'lucide-react';
+import { Code, CheckCircle, XCircle, Brain, Download, RotateCcw, ChevronRight, Activity, Terminal, AlertTriangle, Play, Check, Sun, Moon, Upload as UploadIcon, FileText, Shield, Eye, EyeOff, LogOut, Trophy, ClipboardList, Home, KeyRound } from 'lucide-react';
 import * as pdfjsLib from 'pdfjs-dist';
 import ProctorMonitor from './ProctorMonitor';
 import LoginPage from './LoginPage';
-import AdminPanel from './AdminPanel';
+import AssignmentsPanel from './AssignmentsPanel';
 import Leaderboard from './Leaderboard';
 import { useAuth } from './AuthContext';
 import { signOutUser, saveScore, getAssignments, getAssignmentByCode } from './firebase';
@@ -557,7 +557,7 @@ function DashboardView({ performanceData, generatingInsights, insights, onRetake
 // ─── Main App ────────────────────────────────────────────────────────
 
 export default function App() {
-  const { user, userProfile, loading: authLoading } = useAuth();
+  const { user, loading: authLoading } = useAuth();
   const [theme, setTheme] = useState('dark');
   const [view, setView] = useState('landing');
   const [challenges, setChallenges] = useState(FALLBACK_CHALLENGES);
@@ -1037,10 +1037,10 @@ Respond ONLY with a valid JSON array of exactly ${totalQ} objects. No markdown w
                   <Trophy size={14} className="mr-1.5" /> <span className="hidden sm:inline">Leaderboard</span>
                 </button>
                 <button
-                  onClick={() => setView('admin')}
-                  className={`flex items-center px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${view === 'admin' ? 'bg-[#39ff14]/10 text-[#39ff14] border border-[#39ff14]/30' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
+                  onClick={() => setView('assignments')}
+                  className={`flex items-center px-3 py-1.5 rounded-lg text-xs font-bold uppercase tracking-wider transition-all ${view === 'assignments' ? 'bg-[#39ff14]/10 text-[#39ff14] border border-[#39ff14]/30' : 'text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200'}`}
                 >
-                  <Settings size={14} className="mr-1.5" /> <span className="hidden sm:inline">Create</span>
+                  <ClipboardList size={14} className="mr-1.5" /> <span className="hidden sm:inline">Assignments</span>
                 </button>
                 <span className="hidden sm:block text-xs text-gray-400 dark:text-gray-500 border-l border-gray-200 dark:border-white/10 pl-3 max-w-[120px] truncate">
                   {user.displayName || user.email}
@@ -1116,7 +1116,7 @@ Respond ONLY with a valid JSON array of exactly ${totalQ} objects. No markdown w
           />
         )}
         {user && view === 'leaderboard' && <Leaderboard />}
-        {user && view === 'admin' && <AdminPanel />}
+        {user && view === 'assignments' && <AssignmentsPanel />}
       </div>
     </div>
   );

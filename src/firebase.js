@@ -11,7 +11,6 @@ import {
   getFirestore,
   doc,
   setDoc,
-  getDoc,
   collection,
   addDoc,
   getDocs,
@@ -46,7 +45,6 @@ export async function signUp(email, password, displayName) {
   await setDoc(doc(db, 'users', cred.user.uid), {
     email,
     displayName,
-    role: 'participant',
     createdAt: serverTimestamp()
   });
   return cred.user;
@@ -66,11 +64,6 @@ export function onAuthChange(callback) {
 }
 
 // ─── Firestore Helpers ───────────────────────────────────────────────
-
-export async function getUserProfile(uid) {
-  const snap = await getDoc(doc(db, 'users', uid));
-  return snap.exists() ? snap.data() : null;
-}
 
 // ─── Join Code ───────────────────────────────────────────────────────
 

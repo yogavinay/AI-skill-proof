@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import { onAuthChange, getUserProfile } from './firebase';
+import { onAuthChange } from './firebase';
 
 const AuthContext = createContext(null);
 
@@ -11,33 +11,18 @@ export function useAuth() {
 
 export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
-  const [userProfile, setUserProfile] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const unsub = onAuthChange(async (firebaseUser) => {
-      if (firebaseUser) {
-        setUser(firebaseUser);
-        try {
-          const profile = await getUserProfile(firebaseUser.uid);
-          setUserProfile(profile);
-        } catch (e) {
-          console.error('Failed to fetch user profile:', e);
-          setUserProfile({ role: 'participant' });
-        }
-      } else {
-        setUser(null);
-        setUserProfile(null);
-      }
+    const unsub = onAuthChange((firebaseUser) => {
+      setUser(firebaseUser);
       setLoading(false);
     });
     return unsub;
   }, []);
 
-
-
   return (
-    <AuthContext.Provider value={{ user, userProfile, loading }}>
+    <AuthContext.Provider value={{ user, loading }}>
       {children}
     </AuthContext.Provider>
   );
